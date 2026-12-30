@@ -24,7 +24,9 @@ echo BUILD OK
 exit /b 0
 
 :test
-cl /nologo /O2 /MT /EHsc /W3 tests\menu_hd.cpp /Fobuild\ /Febuild\menu_hd.exe ^
-   /link user32.lib kernel32.lib gdi32.lib winmm.lib || exit /b 1
-build\menu_hd.exe
-exit /b %errorlevel%
+for %%t in (menu_hd ring_hd pointer_hd) do (
+    cl /nologo /O2 /MT /EHsc /W3 tests\%%t.cpp /Fobuild\ /Febuild\%%t.exe ^
+       /link user32.lib kernel32.lib gdi32.lib winmm.lib || exit /b 1
+    build\%%t.exe || exit /b 1
+)
+exit /b 0
